@@ -7,6 +7,9 @@ gradnje. Dovolj je, da datoteke naložite na strežnik.
 
 ```
 index.html              – vsa vsebina strani
+404.html                – stran za neobstoječe povezave (Cloudflare Pages jo uporabi samodejno)
+robots.txt              – navodila za iskalnike
+sitemap.xml             – zemljevid strani za iskalnike
 assets/
   css/style.css         – oblikovanje
   js/main.js            – meni, animacije, galerija, obrazec
@@ -31,15 +34,17 @@ python3 -m http.server 8000
 
 ## Objava
 
-Naložite vse datoteke (`index.html` in mapo `assets/`) v korensko mapo gostovanja
-(npr. Neoserv, Domenca, Arnes, Netlify, Cloudflare Pages). Vse poti so relativne,
-zato deluje tudi v podmapi.
+Naložite vse datoteke (`index.html`, `404.html`, `robots.txt`, `sitemap.xml` in
+mapo `assets/`) v korensko mapo gostovanja (npr. Neoserv, Domenca, Arnes,
+Netlify, Cloudflare Pages). Vse poti so relativne, zato deluje tudi v podmapi.
 
 Po objavi priporočam:
 
-1. v `index.html` v `<head>` dodajte `<link rel="canonical" href="https://vasa-domena.si/">`;
-2. posodobite `og:image` na polno povezavo (`https://vasa-domena.si/assets/img/hero.jpg`);
-3. v `index.html` v JSON-LD (`Electrician`) dodajte `"url": "https://vasa-domena.si"`.
+1. v `index.html` v `<head>` zamenjajte `https://elektromg.pages.dev/` s pravo domeno
+   (canonical, `og:url`, `og:image`, `twitter:url`, `twitter:image`);
+2. isto domeno vpišite v JSON-LD (`Electrician`) pri `url`, `@id`, `image` in `logo`;
+3. posodobite `robots.txt` in `sitemap.xml` na pravo domeno;
+4. stran oddajte v Google Search Console in pošljite `sitemap.xml`.
 
 ## Kje se ureja vsebina
 

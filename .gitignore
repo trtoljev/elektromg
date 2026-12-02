@@ -1,0 +1,12 @@
+# Izvirniki in velike datoteke (niso del objave)
+/Slike/
+/Slide/
+/Elektromg.zip
+/logo*.ai
+/logo*.jpg
+/logo*.png
+/vizitka*.jpg
+
+# Sistemske datoteke
+.DS_Store
+Thumbs.db
